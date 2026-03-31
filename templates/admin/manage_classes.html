@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Classes – SchoolMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/dashboard.css') }}" rel="stylesheet">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="dash-sidebar" id="dashSidebar">
+    <a href="/" class="sidebar-brand"><h1>School<span>MS</span></h1></a>
+    <span class="sidebar-role-badge"><i class="fa fa-shield-alt me-1"></i> Admin Panel</span>
+    <nav class="sidebar-nav">
+        <div class="nav-section">Main</div>
+        <a href="/admin_dashboard"><i class="fa fa-tachometer-alt"></i> Dashboard</a>
+        <div class="nav-section">Manage</div>
+        <a href="/manage_teachers"><i class="fa fa-chalkboard-teacher"></i> Teachers</a>
+        <a href="/manage_students"><i class="fa fa-user-graduate"></i> Students</a>
+        <a href="/manage_classes" class="active"><i class="fa fa-layer-group"></i> Classes</a>
+        <a href="/manage_subjects"><i class="fa fa-book"></i> Subjects</a>
+        <a href="/assign_teachers"><i class="fa fa-link"></i> Assign Teachers</a>
+        <a href="/manage_contacts"><i class="fa fa-envelope"></i> Contacts</a>
+    </nav>
+</aside>
+
+<!-- TOPBAR -->
+<div class="dash-topbar" style="background-color: #0d6b68;">
+    <button class="hamburger-btn" id="hamburgerBtn"><span></span><span></span><span></span></button>
+    <div class="page-title"></div>
+    <div class="topbar-right">
+        <span class="topbar-user text-white"><i class="fa fa-user-circle me-1"></i> Administrator</span>
+        <a href="/logout" class="btn-logout"><i class="fa fa-sign-out-alt"></i> Logout</a>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="dash-main">
+    <div class="dash-content">
+
+        <div class="page-header">
+            <h2><i class="fa fa-layer-group me-2 text-primary"></i>Manage Classes</h2>
+        </div>
+
+        <div class="content-card">
+            <div class="card-header-bar">
+                <h5><i class="fa fa-list me-2 text-primary"></i>All Classes</h5>
+                <button class="btn-primary-sm" id="addClassBtn"><i class="fa fa-plus me-1"></i> Add Class</button>
+            </div>
+            <div class="card-body-pad">
+                <div id="table_container"></div>
+                <div id="pagination" style="margin-top:16px;"></div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ADD / EDIT CLASS MODAL -->
+<div class="dash-modal-overlay" id="classModal">
+    <div class="dash-modal" style="max-width:360px;">
+        <h3 id="modalTitle"><i class="fa fa-layer-group me-2 text-primary"></i>Add Class</h3>
+        <form id="classForm">
+            <div class="dash-form-group"><label>Class Name *</label><input type="text" id="class_name" placeholder="e.g. Class 10-A" required></div>
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" id="closeModal">Cancel</button>
+                <button type="submit" class="btn-save"><i class="fa fa-save me-1"></i> Save</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+<script src="{{ url_for('static', filename='js/admin/pagination.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin/manage_classes.js') }}"></script>
+
+</script>
+</body>
+</html>

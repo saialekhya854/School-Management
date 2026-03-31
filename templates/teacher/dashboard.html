@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard – SchoolMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/dashboard.css') }}" rel="stylesheet">
+
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="dash-sidebar" id="dashSidebar">
+    <a href="/" class="sidebar-brand"><h1>SchoolMS</span></h1></a>
+    <span class="sidebar-role-badge"><i class="fa fa-chalkboard-teacher me-1"></i> Teacher Portal</span>
+    <nav class="sidebar-nav">
+        <div class="nav-section">My Portal</div>
+        <div class="nav-section p-0"><a href="/teacher_dashboard">Dashboard</a></div>
+            
+        <div class="nav-section p-0"><a href="/teacher/profile" class="dropdown-item">My Profile</a></div>
+    </nav>
+</aside>
+
+<!-- TOPBAR -->
+<div class="dash-topbar" style="background-color: #0d6b68;">
+    <button class="hamburger-btn" id="hamburgerBtn"><span></span><span></span><span></span></button>
+    <div class="page-title"></div>
+    <div class="topbar-right">
+        <span class="topbar-user text-white"><i class="fa fa-chalkboard-teacher me-1"></i> Teacher</span>
+        <a href="/logout" class="btn-logout"><i class="fa fa-sign-out-alt"></i> Logout</a>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="dash-main">
+    <div class="dash-content">
+
+        <div class="page-header">
+            <h2><i class="fa fa-tachometer-alt me-2 text-primary"></i>My Dashboard</h2>
+        </div>
+
+        <!-- STAT CARDS -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa fa-layer-group"></i></div>
+                    <div class="stat-num" id="assignedClasses">–</div>
+                    <div class="stat-label">Assigned Classes</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa fa-book"></i></div>
+                    <div class="stat-num" id="assignedSubjects">–</div>
+                    <div class="stat-label">Assigned Subjects</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card" style="cursor:pointer;" title="Click to view students">
+                    <div class="stat-icon"><i class="fa fa-user-graduate"></i></div>
+                    <div class="stat-num" id="totalStudents" style="color:#0d6efd; text-decoration:underline; text-decoration-color:transparent; transition:.2s;" onmouseover="this.style.textDecorationColor='#0d6efd'" onmouseout="this.style.textDecorationColor='transparent'">–</div>
+                    <div class="stat-label">Total Students <small style="font-size:.65rem;"></small></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STUDENTS SECTION (shown on click) -->
+        <div id="studentsSection" style="display:none;">
+            <div class="content-card">
+                <div class="card-header-bar">
+                    <h5><i class="fa fa-users me-2 text-primary"></i>My Students</h5>
+                </div>
+                <div class="card-body-pad">
+
+                    <!-- FILTERS -->
+                    <div class="filter-row mb-3">
+                        <label>Class:</label>
+                        <select id="classFilter" class="filter-select">
+                            <option value="all">All Classes</option>
+                        </select>
+                        <label>Subject:</label>
+                        <select id="subjectFilter" class="filter-select">
+                            <option value="all">All Subjects</option>
+                        </select>
+                    </div>
+
+                    <!-- TABLE -->
+                    <div style="overflow-x:auto;">
+                        <table class="dash-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Class</th>
+                                    <th>Subject</th>
+                                    <th>Marks</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTable"></tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+<script src="{{ url_for('static', filename='js/teacher_dashboard/teacher_dashboard.js') }}"></script>
+
+</body>
+</html>

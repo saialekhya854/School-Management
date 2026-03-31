@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Teachers – SchoolMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/dashboard.css') }}" rel="stylesheet">
+    <style>
+        
+    </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="dash-sidebar" id="dashSidebar">
+    <a href="/" class="sidebar-brand"><h1>School<span>MS</span></h1></a>
+    <span class="sidebar-role-badge"><i class="fa fa-shield-alt me-1"></i> Admin Panel</span>
+    <nav class="sidebar-nav">
+        <div class="nav-section">Main</div>
+        <a href="/admin_dashboard"><i class="fa fa-tachometer-alt"></i> Dashboard</a>
+        <div class="nav-section">Manage</div>
+        <a href="/manage_teachers" class="active"><i class="fa fa-chalkboard-teacher"></i> Teachers</a>
+        <a href="/manage_students"><i class="fa fa-user-graduate"></i> Students</a>
+        <a href="/manage_classes"><i class="fa fa-layer-group"></i> Classes</a>
+        <a href="/manage_subjects"><i class="fa fa-book"></i> Subjects</a>
+        <a href="/assign_teachers"><i class="fa fa-link"></i> Assign Teachers</a>
+        <a href="/manage_contacts"><i class="fa fa-envelope"></i> Contacts</a>
+    </nav>
+</aside>
+
+<!-- TOPBAR -->
+<div class="dash-topbar" style="background-color: #0d6b68;">
+    <button class="hamburger-btn" id="hamburgerBtn"></button>
+    <div class="page-title"></div>
+    <div class="topbar-right">
+        <span class="topbar-user"><i class="fa fa-user-circle me-1"></i> Administrator</span>
+        <a href="/logout" class="btn-logout"><i class="fa fa-sign-out-alt"></i> Logout</a>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="dash-main">
+    <div class="dash-content">
+
+        <div class="page-header">
+            <h2><i class="fa fa-chalkboard-teacher me-2 text-primary"></i>Manage Teachers</h2>
+        </div>
+
+        <div class="content-card">
+            <div class="card-header-bar">
+                <h5><i class="fa fa-list me-2 text-primary"></i>All Teachers</h5>
+                <button class="btn-primary-sm" id="addTeacherBtn"><i class="fa fa-plus me-1"></i> Add Teacher</button>
+            </div>
+            <div class="card-body-pad">
+                <div class="search-bar" style="margin-bottom:15px; margin-left: 755px; ">
+                    <input type="text" style="border-radius: 5px;" id="searchInput" placeholder="Search teachers..." />
+                    <button class="btn-primary" id="searchBtn" style="border-radius: 5px;">Search</button>
+                </div>
+                <div id="table_container"></div>
+                <div id="pagination" style="margin-top:16px;"></div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- VIEW MODAL -->
+<div class="dash-modal-overlay" id="viewModal">
+    <div class="dash-modal">
+        <h3><i class="fa fa-eye me-2 text-primary"></i>Teacher Details</h3>
+        <div id="vphoto_wrap" class="text-center mb-3">
+            <div class="view-photo-placeholder" id="vphoto_placeholder"><i class="fa fa-user"></i></div>
+            <img id="vphoto_img" class="view-photo-large" src="" alt="Teacher Photo" style="display:none;">
+        </div>
+        <div class="info-row"><span class="info-label">Name</span><span class="info-value" id="vname"></span></div>
+        <div class="info-row"><span class="info-label">Phone</span><span class="info-value" id="vphone"></span></div>
+        <div class="info-row"><span class="info-label">Qualification</span><span class="info-value" id="vqualification"></span></div>
+        <div class="info-row"><span class="info-label">Experience</span><span class="info-value" id="vexperience"></span></div>
+        <div class="info-row"><span class="info-label">Address</span><span class="info-value" id="vaddress"></span></div>
+        <div class="modal-actions">
+            <button class="btn-cancel" id="closeModal">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- ADD / EDIT TEACHER MODAL -->
+<div class="dash-modal-overlay" id="teacherModal">
+    <div class="dash-modal">
+        <h3 id="teacherModalTitle"><i class="fa fa-plus me-2 text-primary"></i>Add Teacher</h3>
+        <form id="teacherForm" enctype="multipart/form-data">
+            <div class="dash-form-group"><label>Name *</label><input type="text" id="name" placeholder="Full name"></div>
+            <div class="dash-form-group"><label>Email *</label><input type="email" id="email" placeholder="Email address"></div>
+            <div class="dash-form-group"><label>Phone*</label><input type="text" id="phone" placeholder="Phone number"></div>
+            <div class="dash-form-group"><label>Qualification*</label><input type="text" id="qualification" placeholder="e.g. M.Sc, B.Ed"></div>
+            <div class="dash-form-group"><label>Experience (years)*</label><input type="number" id="experience" placeholder="Years of experience"></div>
+            <div class="dash-form-group"><label>Address</label><input type="text" id="address" placeholder="Address"></div>
+            <div class="dash-form-group">
+                <label>Profile Photo</label>
+                <div class="photo-upload-wrap">
+                    <div class="teacher-photo-placeholder" id="photoPlaceholder"><i class="fa fa-user"></i></div>
+                    <img id="photoPreview" class="teacher-photo-preview" src="" alt="Preview">
+                    <label for="photo" style="cursor:pointer; padding:6px 14px; background:#0d6efd; color:#fff; border-radius:6px; font-size:.85rem;">
+                        <i class="fa fa-upload me-1"></i> Choose Photo
+                    </label>
+                    <input type="file" id="photo" name="photo" accept="image/*" style="display:none;">
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn-cancel" id="closeTeacherModal">Cancel</button>
+                <button type="submit" class="btn-save"><i class="fa fa-save me-1"></i> Save Teacher</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+<script src="{{ url_for('static', filename='js/admin/pagination.js') }}"></script>
+<script src="{{ url_for('static', filename='js/admin/manage_teachers.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>SchoolMS – Reset Password</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&family=Space+Grotesk&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+ 
+ 
+</head>
+<body>
+
+<div class="top-bar">
+    <a href="/" class="brand">SchoolMS</a>
+    <a href="/login" class="back-link"><i class="fa fa-arrow-left me-2"></i>Back to Login</a>
+</div>
+
+<div class="wrap">
+    <div class="card-box">
+        <div class="ico-wrap"><i class="fa fa-key"></i></div>
+        <div class="c-title">Reset Password</div>
+        <div class="c-sub">Enter your registered email address and choose a new password to regain access to your account.</div>
+
+        <div class="err-box" id="errBox"><i class="fa fa-exclamation-circle"></i><span id="errTxt"></span></div>
+        <div class="suc-box" id="sucBox"><i class="fa fa-check-circle"></i>Password updated successfully! Redirecting…</div>
+
+        <form id="forgotForm">
+            <div class="field-g">
+                <label class="field-lbl">Email Address</label>
+                <div class="field-wrap">
+                    <i class="fa fa-envelope field-ico"></i>
+                    <input type="email" id="email" placeholder="your@email.com" required autocomplete="email">
+                </div>
+            </div>
+            <div class="field-g">
+                <label class="field-lbl">New Password</label>
+                <div class="field-wrap">
+                    <i class="fa fa-lock field-ico"></i>
+                    <input type="password" id="new_password" placeholder="New password (min 6 chars)" required minlength="6">
+                </div>
+            </div>
+            <button type="submit" class="btn-submit" id="submitBtn">
+                <i class="fa fa-check-circle"></i>Update Password
+            </button>
+        </form>
+
+        <div class="back-link"><a href="/login">← Back to Login</a></div>
+    </div>
+</div>
+
+<!-- Reset handled by inline script below -->
+<script>
+document.getElementById('forgotForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    const err = document.getElementById('errBox');
+    const suc = document.getElementById('sucBox');
+    err.classList.remove('show'); suc.classList.remove('show');
+    btn.classList.add('loading');
+    btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Updating…';
+
+    const email    = document.getElementById('email').value;
+    const password = document.getElementById('new_password').value;
+
+    try {
+        const res    = await fetch('/reset_password', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email,password}) });
+        const result = await res.json();
+        if (res.status === 200) {
+            suc.classList.add('show');
+            btn.innerHTML = '<i class="fa fa-check"></i> Updated!';
+            setTimeout(() => window.location.href = '/login', 2200);
+        } else {
+            document.getElementById('errTxt').textContent = result.message || 'Error. Please try again.';
+            err.classList.add('show');
+            btn.classList.remove('loading');
+            btn.innerHTML = '<i class="fa fa-check-circle"></i> Update Password';
+        }
+    } catch(ex) {
+        document.getElementById('errTxt').textContent = 'Connection error. Please try again.';
+        err.classList.add('show');
+        btn.classList.remove('loading');
+        btn.innerHTML = '<i class="fa fa-check-circle"></i> Update Password';
+    }
+}, true);
+</script>
+</body>
+</html>

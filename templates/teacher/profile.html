@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard – SchoolMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/dashboard.css') }}" rel="stylesheet">
+    <style>
+
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="dash-sidebar" id="dashSidebar">
+        <a href="/" class="sidebar-brand">
+            <h1>SchoolMS</h1>
+        </a>
+        <span class="sidebar-role-badge"><i class="fa fa-chalkboard-teacher me-1"></i> Teacher Portal</span>
+        <nav class="sidebar-nav">
+            <div class="nav-section">My Portal</div>
+            <div class="nav-section p-0"><a href="/teacher_dashboard">Dashboard</a></div>
+            
+            <div class="nav-section p-0"><a href="/teacher/profile" class="dropdown-item">My Profile</a></div>
+        </nav>
+    </aside>
+
+    <!-- TOPBAR -->
+    <div class="dash-topbar" style="background-color: #0d6b68;">
+        <button class="hamburger-btn" id="hamburgerBtn"><span></span><span></span><span></span></button>
+        <div class="page-title"></div>
+        <div class="topbar-right">
+            <span class="topbar-user text-white"><i class="fa fa-chalkboard-teacher me-1"></i> Teacher</span>
+            <a href="/logout" class="btn-logout"><i class="fa fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="dash-main">
+        <div class="dash-content p-5">
+            <h2>My Profile</h2>
+
+            <div style="padding:20px; margin-top: 15px;  width:400px; box-shadow: 0 8px 10px rgba(70, 66, 66, 0.8); border-radius: 5px;">
+                <img 
+                    src="{{ url_for('static', filename='img/teacher_photos/' + (teacher.photo if teacher.photo else 'default.png')) }}" 
+                    width="120" 
+                    height="120"
+                    style="border-radius:50%; object-fit:cover;">
+                <p style="color: black;"><b style="color: #0d6b68;">Name:</b> {{ user.name }}</p>
+                <p style="color: black;"><b style="color: #0d6b68;">Email:</b> {{ user.email }}</p>
+                <p style="color: black;"><b style="color: #0d6b68;">Phone:</b> {{ teacher.phone }}</p>
+                <p style="color: black;"><b style="color: #0d6b68;">Qualification:</b> {{ teacher.qualification }}</p>
+                <p style="color: black;"><b style="color: #0d6b68;">Experience:</b> {{ teacher.experience }} years</p>
+                <p style="color: black;"><b style="color: #0d6b68;">Address:</b> {{ teacher.address }}</p>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+    <script src="{{ url_for('static', filename='js/teacher_dashboard/teacher_dashboard.js') }}"></script>
+    <script>
+        document.getElementById('hamburgerBtn').addEventListener('click', function () {
+            document.getElementById('dashSidebar').classList.toggle('open');
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>SchoolMS – Home</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&family=Space+Grotesk&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='lib/animate/animate.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='lib/owlcarousel/assets/owl.carousel.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+
+<!-- Spinner -->
+<div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+    <div class="spinner-grow text-primary" style="width:3rem;height:3rem;" role="status"><span class="sr-only">Loading...</span></div>
+</div>
+
+<!-- Navbar -->
+<div class="container-fluid sticky-top">
+    <div class="container">
+        <nav class="navbar navbar-expand-lg navbar-light border-bottom border-2 border-white">
+            <a href="/" class="navbar-brand"><h1 class="mb-0">SchoolMS</h1></a>
+            <button type="button" class="navbar-toggler ms-auto me-0" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <div class="navbar-nav ms-auto">
+                    <a href="/" class="nav-item nav-link active">Home</a>
+                    <a href="/about" class="nav-item nav-link">About</a>
+                    <a href="/faculty" class="nav-item nav-link">Faculty</a>
+                    <a href="/contact" class="nav-item nav-link">Contact</a>
+                    <a href="/login" target="_blank" class="btn btn-primary text-white px-3 ms-2 nav-item nav-link"><i class="fa fa-sign-in-alt me-1"></i>Login</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</div>
+
+<!-- Hero -->
+<div class="container-fluid pb-5 hero-header bg-light mb-5">
+    <div class="container py-5">
+        <div class="row g-5 align-items-center mb-5">
+            <div class="col-lg-6">
+                <!-- <h1 class="display-1 mb-4 animated slideInRight">Shaping Minds, <span class="text-primary">Building Futures</span></h1> -->
+                <h5 class="d-inline-block border border-2 border-primary py-3 px-5 mb-4 animated slideInRight">Excellence in Education Since 2012</h5>
+                <div class="d-flex gap-3 animated slideInRight">
+                    <a href="/about" class="btn btn-primary px-4 py-2">Explore School</a>
+                    <a href="/contact" class="btn btn-outline-primary px-4 py-2">Contact Us</a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="owl-carousel header-carousel animated fadeIn">
+                    <img class="img-fluid" src="https://images.unsplash.com/photo-1591123120675-6f7f1aae0e5b?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8c2Nob29sJTIwYnVpbGRpbmd8ZW58MHx8MHx8fDA%3D" alt="">
+                    <img class="img-fluid" src="https://plus.unsplash.com/premium_photo-1682089325997-ce7bd8d5df44?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8c2Nob29sJTIwYnVpbGRpbmdzfGVufDB8fDB8fHww" alt="">
+                    <img class="img-fluid" src="https://images.unsplash.com/photo-1599725427295-6ed79ff8dbef?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8c2Nob29sJTIwYnVpbGRpbmd8ZW58MHx8MHx8fDA%3D" alt="">
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- About Snapshot -->
+<div class="container-fluid py-5">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-6">
+                <div class="row">
+                    <div class="col-6 wow fadeIn" data-wow-delay="0.1s">
+                        <img class="img-fluid" src="https://images.unsplash.com/photo-1707464779415-8e511b9a2843?w=450&h=800&auto=format&fit=crop&q=100&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGNhbXB1fGVufDB8fDB8fHww" alt="">
+                    </div>
+                    <div class="col-6 wow fadeIn" data-wow-delay="0.3s">
+                        <img class="img-fluid h-75" src="https://media.istockphoto.com/id/1148219826/photo/teacher-raising-trophy-and-giving-speech.webp?a=1&b=1&s=612x612&w=0&k=20&c=eE9QJWCGdB2NTNXXIT1wHl1H12pd0TdZj92Ps1QnPOM=" alt="">
+                        <div class="h-25 d-flex align-items-center text-center bg-primary px-4">
+                            <h4 class="text-white lh-base mb-0">Award Winning School Since 1995</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
+                <h1 class="mb-5"><span class="text-uppercase text-primary bg-light px-2">History</span> of Our School</h1>
+                <p class="mb-4" style="color:  rgb(8, 8, 8);">Established in 1995, SchoolMS is a premier CBSE-affiliated institution in Hyderabad, AP. Spread across a 12-acre campus, we have grown from 200 students to a vibrant community of over 2,400 learners across Classes I–XII, guided by 120+ expert educators.</p>
+                <p class="mb-5" style="color:  rgb(8, 8, 8);">We believe education goes beyond marks — it is about building curiosity, empathy and resilience. Our state-of-the-art infrastructure, smart classrooms, and dedicated counsellors ensure every student receives the attention they deserve.</p>
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <h6 class="mb-3"><i class="fa fa-check text-primary me-2"></i>CBSE Affiliated</h6>
+                        <h6 class="mb-0"><i class="fa fa-check text-primary me-2"></i>ISO 9001:2015 Certified</h6>
+                    </div>
+                    <div class="col-sm-6">
+                        <h6 class="mb-3"><i class="fa fa-check text-primary me-2"></i>Smart Classrooms</h6>
+                        <h6 class="mb-0"><i class="fa fa-check text-primary me-2"></i>24/7 Student Support</h6>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center mt-5">
+                    <a class="btn btn-primary px-4 me-2" href="/about">Read More</a>
+                    <a class="btn btn-outline-primary btn-square border-2 me-2" href="#!"><i class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-outline-primary btn-square border-2 me-2" href="#!"><i class="fab fa-twitter"></i></a>
+                    <a class="btn btn-outline-primary btn-square border-2 me-2" href="#!"><i class="fab fa-instagram"></i></a>
+                    <a class="btn btn-outline-primary btn-square border-2" href="#!"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Why Choose Us -->
+<div class="container-fluid py-5 bg-light">
+    <div class="container py-5">
+        <div class="text-center wow fadeIn" data-wow-delay="0.1s">
+            <h1 class="mb-5">Why Students <span class="text-uppercase text-primary bg-white px-2">Choose Us</span></h1>
+        </div>
+        <div class="row g-5 align-items-center text-center">
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.1s">
+                <i class="fa fa-flask fa-5x text-primary mb-4"></i>
+                <h4>Modern Laboratories</h4>
+                <p class="mb-0">State-of-the-art Physics, Chemistry, Biology and Computer Science labs for hands-on practical learning.</p>
+            </div>
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.3s">
+                <i class="fa fa-laptop-code fa-5x text-primary mb-4"></i>
+                <h4>Smart Classrooms</h4>
+                <p class="mb-0">Interactive smart boards, digital resources and AI-powered learning tools integrated into every classroom.</p>
+            </div>
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.5s">
+                <i class="fa fa-trophy fa-5x text-primary mb-4"></i>
+                <h4>Sports &amp; Arts</h4>
+                <p class="mb-0">Championship-level sports facilities and performing arts programs for all-round student development.</p>
+            </div>
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.1s">
+                <i class="fa fa-user-shield fa-5x text-primary mb-4"></i>
+                <h4>Safe Campus</h4>
+                <p class="mb-0">24/7 CCTV surveillance, biometric access control and trained security staff ensuring complete safety.</p>
+            </div>
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.3s">
+                <i class="fa fa-hands-helping fa-5x text-primary mb-4"></i>
+                <h4>Student Counseling</h4>
+                <p class="mb-0">Dedicated counselors for academic, career and personal guidance available to every student.</p>
+            </div>
+            <div class="col-md-6 col-lg-4 wow fadeIn" data-wow-delay="0.5s">
+                <i class="fa fa-book-open fa-5x text-primary mb-4"></i>
+                <h4>Rich Library</h4>
+                <p class="mb-0">Over 50,000 books, journals and digital resources in our modern learning resource centre.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Faculty Teaser -->
+<div class="container-fluid py-5">
+    <div class="container py-5">
+        <div class="row g-0">
+            <div class="col-lg-12 wow fadeIn" data-wow-delay="0.1s">
+                <div class="d-flex flex-column justify-content-center bg-primary h-100 p-5">
+                    <h1 class="text-white mb-2">Our Expert <span class="text-uppercase text-primary bg-light px-2">Faculty</span></h1>
+                    <h4 class="text-white mb-3">120+ dedicated educators</h4>
+                    <p class="text-white-50 mb-4">Each faculty member brings deep subject expertise, industry experience and a genuine passion for student success.</p>
+                    <a href="/faculty" class="btn btn-light px-4 py-2 align-self-start">Meet All Faculty</a>
+                </div>
+            </div>
+            <div class="col-lg-7">
+                <div class="row g-0">
+                    {% set delays = ['0.2s','0.3s','0.4s','0.5s'] %}
+                    {% for teacher in teachers %}
+                    <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="{{ delays[loop.index0] }}">
+                        <div class="team-item position-relative overflow-hidden">
+                            <img class="img-fluid w-100" src="{{ teacher.photo }}" alt="{{ teacher.name }}" style="height:250px;object-fit:cover;">
+                            <div class="team-overlay">
+                                <small class="mb-2">{{ teacher.qualification or 'Faculty' }}</small>
+                                <h4 class="lh-base text-light">{{ teacher.name }}</h4>
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="col-12 d-flex align-items-center justify-content-center bg-light" style="min-height:220px;">
+                        <p class="text-muted">Faculty details coming soon.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Testimonials -->
+<!-- <div class="container-xxl py-5">
+    <div class="container py-5">
+        <div class="text-center mb-5 wow fadeIn" data-wow-delay="0.1s">
+            <h1>What <span class="text-uppercase text-primary bg-light px-2">Parents Say</span></h1>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-md-12 col-lg-9">
+                <div class="owl-carousel testimonial-carousel wow fadeIn" data-wow-delay="0.2s">
+                    <div class="testimonial-item">
+                        <div class="row g-5 align-items-center">
+                            <div class="col-md-6"><div class="testimonial-img"><img class="img-fluid" src="{{ url_for('static', filename='img/testimonial-1.jpg') }}" alt=""></div></div>
+                            <div class="col-md-6"><div class="testimonial-text pb-5 pb-md-0">
+                                <h3>Outstanding Education</h3>
+                                <p>The faculty attention and infrastructure at SchoolMS is extraordinary. My daughter flourished academically and personally beyond our expectations.</p>
+                                <h5 class="mb-0">Priya Venkat</h5><small class="text-muted">Parent of Class X Student</small>
+                            </div></div>
+                        </div>
+                    </div>
+                    <div class="testimonial-item">
+                        <div class="row g-5 align-items-center">
+                            <div class="col-md-6"><div class="testimonial-img"><img class="img-fluid" src="{{ url_for('static', filename='img/testimonial-2.jpg') }}" alt=""></div></div>
+                            <div class="col-md-6"><div class="testimonial-text pb-5 pb-md-0">
+                                <h3>Values &amp; Excellence</h3>
+                                <p>The school's focus on values alongside academics makes SchoolMS truly stand apart. My son has grown into a confident and responsible individual.</p>
+                                <h5 class="mb-0">Suresh Naidu</h5><small class="text-muted">Parent of Class XII Student</small>
+                            </div></div>
+                        </div>
+                    </div>
+                    <div class="testimonial-item">
+                        <div class="row g-5 align-items-center">
+                            <div class="col-md-6"><div class="testimonial-img"><img class="img-fluid" src="{{ url_for('static', filename='img/testimonial-3.jpg') }}" alt=""></div></div>
+                            <div class="col-md-6"><div class="testimonial-text pb-5 pb-md-0">
+                                <h3>Nurturing Environment</h3>
+                                <p>SchoolMS provided a nurturing environment where my child truly blossomed. The counselors and teachers are genuinely invested in each student.</p>
+                                <h5 class="mb-0">Meena Rathore</h5><small class="text-muted">Parent of Class VIII Student</small>
+                            </div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+<!-- CTA / Newsletter -->
+<div class="container-fluid bg-primary newsletter p-0">
+    <div class="container p-0">
+        <div class="row g-0 align-items-center">
+            <div class="col-md-5 ps-lg-0 text-start wow fadeIn" data-wow-delay="0.2s">
+                <img class="img-fluid w-100" src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=450&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8c2Nob29sfGVufDB8fDB8fHww" alt="">
+            </div>
+            <div class="col-md-7 py-5 newsletter-text wow fadeIn" data-wow-delay="0.5s">
+                <div class="p-5">
+                    <h1 class="mb-3 text-black">Admissions <span class="text-uppercase text-primary bg-white px-2">Open 2025-26</span></h1>
+                    <p class="text-black-50 mb-4">Join SchoolMS and give your child the education they deserve. Log in to the portal to apply or email us for more information.</p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="/login" class="btn btn-outline-dark px-4 py-2 fw-semibold"><i class="fa fa-sign-in-alt me-2"></i>Login to Portal</a>
+                        <a href="/contact" class="btn btn-outline-dark px-4 py-2"><i class="fa fa-envelope me-2"></i>Contact Us</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="container-fluid bg-dark text-white-50 footer pt-5">
+    <div class="container py-5">
+        <div class="row g-5">
+            <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.1s">
+                <a href="/" class="d-inline-block mb-3"><h1 class="text-white">SchoolMS</h1></a>
+                <p class="mb-0">Inspiring excellence in education since 1995. A CBSE-affiliated institution committed to holistic student development across Hyderabad, AP.</p>
+            </div>
+            <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.3s">
+                <h5 class="text-white mb-4">Get In Touch</h5>
+                <p><i class="fa fa-map-marker-alt me-3"></i>123 Education Lane, Hyderabad, AP 500001</p>
+                <p><i class="fa fa-phone-alt me-3"></i>+91 98765 43210</p>
+                <p><i class="fa fa-envelope me-3"></i>school@gmail.com</p>
+                <div class="d-flex pt-2">
+                    <a class="btn btn-outline-primary btn-square border-2 me-2" href="#!"><i class="fab fa-twitter"></i></a>
+                    <a class="btn btn-outline-primary btn-square border-2 me-2" href="#!"><i class="fab fa-facebook-f"></i></a>
+                    <a class="btn btn-outline-primary btn-square border-2 me-2" href="#!"><i class="fab fa-instagram"></i></a>
+                    <a class="btn btn-outline-primary btn-square border-2 me-2" href="#!"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.5s">
+                <h5 class="text-white mb-4">Quick Links</h5>
+                <a class="btn btn-link" href="/">Home</a>
+                <a class="btn btn-link" href="/about">About Us</a>
+                <a class="btn btn-link" href="/faculty">Faculty</a>
+                <a class="btn btn-link" href="/contact">Contact Us</a>
+                <a class="btn btn-link" href="/login">Student Portal</a>
+            </div>
+            <div class="col-md-6 col-lg-3 wow fadeIn" data-wow-delay="0.7s">
+                <h5 class="text-white mb-4">School Hours</h5>
+                <p><i class="fa fa-clock me-3"></i>Mon – Sat: 8:00 AM – 5:00 PM</p>
+                <p><i class="fa fa-calendar me-3"></i>Sunday: Closed</p>
+                <p><i class="fa fa-graduation-cap me-3"></i>Classes I – XII (CBSE)</p>
+                <p><i class="fa fa-award me-3"></i>Ranked #1 in Andhra Pradesh</p>
+            </div>
+        </div>
+    </div>
+    <div class="container wow fadeIn" data-wow-delay="0.1s">
+        <div class="copyright">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">&copy; 2026 <a class="border-bottom" href="/">SchoolMS</a>, All Rights Reserved.</div>
+                <!-- <div class="col-md-6 text-center text-md-end">
+                    <div class="footer-menu">
+                        <a href="/">Home</a><a href="/about">About</a><a href="/faculty">Faculty</a><a href="/contact">Contact</a>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<a href="#!" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='lib/wow/wow.min.js') }}"></script>
+<script src="{{ url_for('static', filename='lib/easing/easing.min.js') }}"></script>
+<script src="{{ url_for('static', filename='lib/waypoints/waypoints.min.js') }}"></script>
+<script src="{{ url_for('static', filename='lib/owlcarousel/owl.carousel.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

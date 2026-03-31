@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard – SchoolMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/dashboard.css') }}" rel="stylesheet">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="dash-sidebar" id="dashSidebar">
+    <a href="/" class="sidebar-brand"><h1>SchoolMS</h1></a>
+    <span class="sidebar-role-badge"><i class="fa fa-user-graduate me-1"></i> Student Portal</span>
+    <nav class="sidebar-nav">
+        <div class="nav-section">My Portal</div>
+    </nav>
+</aside>
+
+<!-- TOPBAR -->
+<div class="dash-topbar" style="background-color: #0d6b68;">
+    <button class="hamburger-btn" id="hamburgerBtn"><span></span><span></span><span></span></button>
+    <div class="page-title"></div>
+    <div class="topbar-right">
+        <span class="topbar-user text-white"><i class="fa fa-user-graduate me-1"></i> <span id="topbar-name">Student</span></span>
+        <a href="/logout" class="btn-logout"><i class="fa fa-sign-out-alt"></i> Logout</a>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="dash-main">
+    <div class="dash-content">
+
+        <div class="page-header">
+            <h2><i class="fa fa-tachometer-alt me-2 text-primary"></i>My Dashboard</h2>
+        </div>
+
+        <!-- Profile card -->
+        <div class="row g-4 mb-4">
+            <div class="col-lg-5">
+                <div class="content-card h-100">
+                    <div class="card-header-bar">
+                        <h5><i class="fa fa-user me-2 text-primary"></i>My Profile</h5>
+                    </div>
+                    <div class="card-body-pad">
+                        <div class="info-row"><span class="info-label">Name</span><span class="info-value" id="name">–</span></div>
+                        <div class="info-row"><span class="info-label">Email</span><span class="info-value" id="email">–</span></div>
+                        <div class="info-row"><span class="info-label">Age</span><span class="info-value" id="age">–</span></div>
+                        <div class="info-row"><span class="info-label">Gender</span><span class="info-value" id="gender">–</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick stats -->
+            <!-- <div class="col-lg-7">
+                <div class="row g-4 h-100">
+                    <div class="col-6">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fa fa-book-open"></i></div>
+                            <div class="stat-num" id="subjectCount">–</div>
+                            <div class="stat-label">Subjects</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="stat-card">
+                            <div class="stat-icon"><i class="fa fa-chart-bar"></i></div>
+                            <div class="stat-num" id="avgMarks">–</div>
+                            <div class="stat-label">Avg. Marks</div>
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+        </div>
+
+        <!-- Marks table -->
+        <div class="content-card">
+            <div class="card-header-bar">
+                <h5><i class="fa fa-chart-bar me-2 text-primary"></i>My Marks</h5>
+            </div>
+            <div class="card-body-pad">
+                <table class="marks-table" id="marksTableWrapper">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Marks</th>
+                        </tr>
+                    </thead>
+                    <tbody id="marksTable"></tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+<script src="{{ url_for('static', filename='js/students_dashboard/student_details.js') }}"></script>
+<script>
+document.getElementById('hamburgerBtn').addEventListener('click', function() {
+    document.getElementById('dashSidebar').classList.toggle('open');
+});
+
+
+var origFetch = window.fetch;
+window.fetch = function() {
+    return origFetch.apply(this, arguments).then(function(res) {
+        return res;
+    });
+};
+
+// After page load, watch for marks being populated and add stat enhancements
+document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(function() {
+        var nameEl = document.getElementById('name');
+        if (nameEl && nameEl.textContent && nameEl.textContent !== '–') {
+            document.getElementById('topbar-name').textContent = nameEl.textContent;
+        }
+    }, 1500);
+
+    // Observe marks table changes to calculate stats
+    // var observer = new MutationObserver(function() {
+    //     var rows = document.querySelectorAll('#marksTable tr');
+    //     document.getElementById('subjectCount').textContent = rows.length || '–';
+    //     if (rows.length > 0) {
+    //         var total = 0, count = 0;
+    //         rows.forEach(function(row) {
+    //             var cells = row.querySelectorAll('td');
+    //             if (cells[1]) {
+    //                 var m = parseFloat(cells[1].textContent);
+    //                 if (!isNaN(m)) { total += m; count++; }
+    //             }
+    //         });
+    //         document.getElementById('avgMarks').textContent = count ? (total/count).toFixed(1) : '–';
+    //     }
+    // });
+    var marksTable = document.getElementById('marksTable');
+    // if (marksTable) observer.observe(marksTable, { childList: true });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard – SchoolMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/dashboard.css') }}" rel="stylesheet">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="dash-sidebar" id="dashSidebar">
+    <a href="/" class="sidebar-brand"><h1>SchoolMS</h1></a>
+    <span class="sidebar-role-badge"><i class="fa fa-shield-alt me-1"></i> Admin Panel</span>
+    <nav class="sidebar-nav">
+        <div class="nav-section">Main</div>
+        <a href="/admin_dashboard" class="active"><i class="fa fa-tachometer-alt"></i> Dashboard</a>
+        <div class="nav-section">Manage</div>
+        <a href="/manage_teachers"><i class="fa fa-chalkboard-teacher"></i> Teachers</a>
+        <a href="/manage_students"><i class="fa fa-user-graduate"></i> Students</a>
+        <a href="/manage_classes"><i class="fa fa-layer-group"></i> Classes</a>
+        <a href="/manage_subjects"><i class="fa fa-book"></i> Subjects</a>
+        <a href="/assign_teachers"><i class="fa fa-link"></i> Assign Teachers</a>
+        <a href="/manage_contacts"><i class="fa fa-envelope"></i> Contacts</a>
+    </nav>
+</aside>
+
+<!-- TOPBAR -->
+<div class="dash-topbar" style="background-color: #0d6b68;">
+    <button class="hamburger-btn" id="hamburgerBtn"><span></span><span></span><span></span></button>
+    <div class="page-title"></div>
+    <div class="topbar-right">
+        <span class="topbar-user text-white"><i class="fa fa-user-circle me-1"></i> Administrator</span>
+        <a href="/logout" class="btn-logout"><i class="fa fa-sign-out-alt"></i> Logout</a>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="dash-main">
+    <div class="dash-content">
+
+        <div class="page-header">
+            <h2><i class="fa fa-tachometer-alt me-2 text-primary"></i>Dashboard</h2>
+        </div>
+
+        <!-- STAT CARDS -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa fa-user-graduate"></i></div>
+                    <div class="stat-num"><a href="/manage_students" id="totalStudents">–</a></div>
+                    <div class="stat-label">Total Students</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa fa-chalkboard-teacher"></i></div>
+                    <div class="stat-num"><a href="/manage_teachers" id="totalTeachers">–</a></div>
+                    <div class="stat-label">Total Teachers</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa fa-layer-group"></i></div>
+                    <div class="stat-num"><a href="/manage_classes" id="totalClasses">–</a></div>
+                    <div class="stat-label">Total Classes</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div class="content-card">
+            <div class="card-header-bar">
+                <h5><i class="fa fa-bolt me-2 text-primary"></i>Quick Actions</h5>
+            </div>
+            <div class="card-body-pad">
+                <div class="row g-3">
+                    <div class="col-sm-6 col-lg-3">
+                        <a href="/manage_teachers" class="d-flex align-items-center gap-3 p-3 rounded border text-decoration-none" style="color:inherit;transition:.2s;" onmouseover="this.style.background='#eff6ff'" onmouseout="this.style.background=''">
+                            <div class="stat-icon" style="margin:0;width:38px;height:38px;border-radius:8px;flex-shrink:0;"><i class="fa fa-chalkboard-teacher fa-sm"></i></div>
+                            <span style="font-size:.875rem;font-weight:600;color:#0d2137;">Manage Teachers</span>
+                        </a>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <a href="/manage_students" class="d-flex align-items-center gap-3 p-3 rounded border text-decoration-none" style="color:inherit;transition:.2s;" onmouseover="this.style.background='#eff6ff'" onmouseout="this.style.background=''">
+                            <div class="stat-icon" style="margin:0;width:38px;height:38px;border-radius:8px;flex-shrink:0;"><i class="fa fa-user-graduate fa-sm"></i></div>
+                            <span style="font-size:.875rem;font-weight:600;color:#0d2137;">Manage Students</span>
+                        </a>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <a href="/manage_classes" class="d-flex align-items-center gap-3 p-3 rounded border text-decoration-none" style="color:inherit;transition:.2s;" onmouseover="this.style.background='#eff6ff'" onmouseout="this.style.background=''">
+                            <div class="stat-icon" style="margin:0;width:38px;height:38px;border-radius:8px;flex-shrink:0;"><i class="fa fa-layer-group fa-sm"></i></div>
+                            <span style="font-size:.875rem;font-weight:600;color:#0d2137;">Manage Classes</span>
+                        </a>
+                    </div>
+                    <div class="col-sm-6 col-lg-3">
+                        <a href="/assign_teachers" class="d-flex align-items-center gap-3 p-3 rounded border text-decoration-none" style="color:inherit;transition:.2s;" onmouseover="this.style.background='#eff6ff'" onmouseout="this.style.background=''">
+                            <div class="stat-icon" style="margin:0;width:38px;height:38px;border-radius:8px;flex-shrink:0;"><i class="fa fa-link fa-sm"></i></div>
+                            <span style="font-size:.875rem;font-weight:600;color:#0d2137;">Assign Teachers</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+<script src="{{ url_for('static', filename='js/admin/admin_dashboard.js') }}"></script>
+<script>
+document.getElementById('hamburgerBtn').addEventListener('click', function() {
+    document.getElementById('dashSidebar').classList.toggle('open');
+});
+</script>
+</body>
+</html>

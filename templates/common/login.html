@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>SchoolMS – Login</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans&family=Space+Grotesk&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <!-- <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet"> -->
+    <link href="{{ url_for('static', filename='css/login.css') }}" rel="stylesheet">
+    
+</head>
+<body>
+
+<div class="top-bar">
+    <a href="/" class="brand">SchoolMS</a>
+    <!-- <a href="/" class="back-link"><i class="fa fa-arrow-left me-2"></i>Back to Home</a> -->
+</div>
+
+<div class="login-wrap">
+    <div class="login-box">
+
+        <!-- Left -->
+        <div class="login-panel-left">
+            <div>
+                <a href="/" class="lpl-brand">SchoolMS</a>
+                <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.45);margin-top:4px;">CBSE Affiliated · Est. 1995</div>
+                <div class="lpl-heading">Welcome to<br>SchoolMS Portal</div>
+                <p class="lpl-desc">A centralized platform designed to manage students, teachers, classes, and subjects efficiently with a simple and user-friendly interface.</p>
+            </div>
+            <div class="lpl-features">
+                <div class="lpl-feat"><div class="lpl-feat-ico"><i class="fa fa-graduation-cap"></i></div><div class="lpl-feat-txt">Students: view academic details and performance</div></div>
+                <div class="lpl-feat"><div class="lpl-feat-ico"><i class="fa fa-chalkboard-teacher"></i></div><div class="lpl-feat-txt">Teachers: manage classes and student records</div></div>
+                <div class="lpl-feat"><div class="lpl-feat-ico"><i class="fa fa-shield-alt"></i></div><div class="lpl-feat-txt">Admins: oversee staff, students and classes</div></div>
+                <div class="lpl-feat"><div class="lpl-feat-ico"><i class="fa fa-link"></i></div><div class="lpl-feat-txt">Assignments: assign teachers to classes and subjects</div></div>
+            </div>
+        </div>
+
+        <!-- Right -->
+        <div class="login-panel-right">
+            <!-- Tab switch -->
+            <div class="tab-row">
+                <button class="tab-btn active" id="tabSignIn">Sign In</button>
+                <button class="tab-btn"         id="tabReset">Reset Password</button>
+            </div>
+
+            <!-- SIGN IN -->
+            <div id="signInPanel">
+                <div class="panel-title">Welcome Back</div>
+                <div class="panel-sub" style="color: rgb(255, 0, 0,0.9);">If you are a new teacher or student use credentials provided by Admin</div>
+
+                <div class="err-box" id="loginErr"><i class="fa fa-exclamation-circle"></i><span id="loginErrTxt">Invalid email or password.</span></div>
+
+                <form id="loginForm" autocomplete="on">
+                    <div class="field-g">
+                        <label class="field-lbl">Email Address</label>
+                        <div class="field-wrap">
+                            <i class="fa fa-envelope field-ico"></i>
+                            <input type="email" id="email" placeholder="your@email.com" required autocomplete="email">
+                        </div>
+                    </div>
+                    <div class="field-g">
+                        <label class="field-lbl">Password</label>
+                        <div class="field-wrap">
+                            <i class="fa fa-lock field-ico"></i>
+                            <input type="password" id="password" placeholder="••••••••" required autocomplete="current-password">
+                            <button type="button" class="field-eye" id="togglePwd"><i class="fa fa-eye" id="eyeIco"></i></button>
+                        </div>
+                    </div>
+                    <div class="extra-row" >
+                        <!-- <label><input type="checkbox" style="accent-color:#0d6efd"> Remember me</label> -->
+                        <a href="#" id="toReset">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn-submit" id="loginBtn">
+                        <i class="fa fa-sign-in-alt"></i> Sign In
+                    </button>
+                </form>
+            </div>
+
+            <!-- RESET PASSWORD -->
+            <div id="resetPanel" style="display:none">
+                <div class="panel-title">Reset Password</div>
+                <div class="panel-sub">Enter your email and choose a new password</div>
+
+                <div class="err-box" id="resetErr"><i class="fa fa-exclamation-circle"></i><span id="resetErrTxt"></span></div>
+                <div class="suc-box" id="resetSuc"><i class="fa fa-check-circle"></i>Password updated! Redirecting to sign in…</div>
+
+                <form id="forgotForm" autocomplete="off">
+                    <div class="field-g">
+                        <label class="field-lbl">Email Address</label>
+                        <div class="field-wrap">
+                            <i class="fa fa-envelope field-ico"></i>
+                            <input type="email" id="fEmail" placeholder="your@email.com" required>
+                        </div>
+                    </div>
+                    <div class="field-g">
+                        <label class="field-lbl">New Password</label>
+                        <div class="field-wrap">
+                            <i class="fa fa-lock field-ico"></i>
+                            <input type="password" id="fPassword" placeholder="New password (min 6 chars)" required minlength="6">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-submit" id="resetBtn">
+                        <i class="fa fa-key"></i> Update Password
+                    </button>
+                </form>
+                <div class="switch-link"><a id="toSignIn">← Back to Sign In</a></div>
+            </div>
+
+        </div><!-- /right -->
+    </div>
+</div>
+
+<!-- Login and reset handled by inline scripts below -->
+
+<script>
+/* ── Tab switching ── */
+const signInPanel = document.getElementById('signInPanel');
+const resetPanel  = document.getElementById('resetPanel');
+const tabSignIn   = document.getElementById('tabSignIn');
+const tabReset    = document.getElementById('tabReset');
+
+function showSignIn()  { signInPanel.style.display=''; resetPanel.style.display='none'; tabSignIn.classList.add('active'); tabReset.classList.remove('active'); }
+function showReset()   { signInPanel.style.display='none'; resetPanel.style.display=''; tabSignIn.classList.remove('active'); tabReset.classList.add('active'); }
+
+tabSignIn.addEventListener('click', showSignIn);
+tabReset.addEventListener('click', showReset);
+document.getElementById('toReset').addEventListener('click', e => { e.preventDefault(); showReset(); });
+document.getElementById('toSignIn').addEventListener('click', showSignIn);
+
+/* ── Password toggle ── */
+const pwdInput = document.getElementById('password');
+const eyeIco   = document.getElementById('eyeIco');
+document.getElementById('togglePwd').addEventListener('click', () => {
+    const isText = pwdInput.type === 'text';
+    pwdInput.type = isText ? 'password' : 'text';
+    eyeIco.className = isText ? 'fa fa-eye' : 'fa fa-eye-slash';
+});
+
+/* ── Override loginForm: show inline errors + loading state ── */
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('loginBtn');
+    const err = document.getElementById('loginErr');
+    err.classList.remove('show');
+    btn.classList.add('loading');
+    btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Signing in…';
+
+    const email    = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    try {
+        const res    = await fetch('/login', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email,password}) });
+        const result = await res.json();
+
+        if (result.status === 'success') {
+            btn.innerHTML = '<i class="fa fa-check"></i> Success! Redirecting…';
+            if (result.role === 'admin')        window.location.href = '/admin_dashboard';
+            else if (result.role === 'teacher') window.location.href = '/teacher_dashboard';
+            else if (result.role === 'student') window.location.href = '/student_dashboard';
+            else                                window.location.href = '/';
+        } else {
+            document.getElementById('loginErrTxt').textContent = result.message || 'Invalid email or password.';
+            err.classList.add('show');
+            btn.classList.remove('loading');
+            btn.innerHTML = '<i class="fa fa-sign-in-alt"></i> Sign In';
+        }
+    } catch(ex) {
+        document.getElementById('loginErrTxt').textContent = 'Connection error. Please try again.';
+        err.classList.add('show');
+        btn.classList.remove('loading');
+        btn.innerHTML = '<i class="fa fa-sign-in-alt"></i> Sign In';
+    }
+});
+
+/* ── Override forgotForm: inline feedback ── */
+document.getElementById('forgotForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('resetBtn');
+    const err = document.getElementById('resetErr');
+    const suc = document.getElementById('resetSuc');
+    err.classList.remove('show'); suc.classList.remove('show');
+    btn.classList.add('loading');
+    btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Updating…';
+
+    const email    = document.getElementById('fEmail').value;
+    const password = document.getElementById('fPassword').value;
+
+    try {
+        const res    = await fetch('/reset_password', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email,password}) });
+        const result = await res.json();
+        if (res.status === 200) {
+            suc.classList.add('show');
+            setTimeout(() => { suc.classList.remove('show'); showSignIn(); }, 2200);
+        } else {
+            document.getElementById('resetErrTxt').textContent = result.message || 'Error updating password.';
+            err.classList.add('show');
+        }
+    } catch(ex) {
+        document.getElementById('resetErrTxt').textContent = 'Connection error. Please try again.';
+        err.classList.add('show');
+    } finally {
+        btn.classList.remove('loading');
+        btn.innerHTML = '<i class="fa fa-key"></i> Update Password';
+    }
+});
+</script>
+</body>
+</html>
